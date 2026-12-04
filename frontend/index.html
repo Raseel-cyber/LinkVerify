@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkVerify — URL Security Checker</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">◈ LinkVerify<span> / SECURITY</span></a><a href="#about">About</a></header>
+<main>
+<section class="hero">
+<div class="emblem" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M32 5 55 14v16c0 14-10 22-23 29C19 52 9 44 9 30V14L32 5Z" stroke="currentColor" stroke-width="2.5"/><path d="m21 31 8 8 15-17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="eyebrow">YOUR FIRST LINE OF DIGITAL DEFENSE</p>
+<h1>Think before<br>you <span>click.</span></h1>
+<p>Check suspicious public links before opening them.</p>
+</section>
+<section class="scanner">
+<p class="eyebrow">01 / URL REPUTATION</p><h2>Check a link</h2>
+<form id="scan-form">
+<label for="url-input">Public website URL</label>
+<input type="url" id="url-input" placeholder="https://example.com" maxlength="2048" required autocomplete="off" spellcheck="false">
+<p class="notice">Public links only. Submitted URLs may be shared with Google and third parties. Do not enter confidential or password-reset links, or links with personal information. Query parameters and fragments are not supported.</p>
+<p class="notice">Google Safe Browsing may miss dangerous links or incorrectly flag legitimate ones. Results cannot guarantee safety.</p>
+<label class="consent"><input type="checkbox" id="consent" required> I understand and agree to the URL lookup.</label>
+<button id="scan-button" type="submit">Check URL →</button>
+</form>
+<section id="result" class="result" aria-live="polite" hidden>
+<p class="eyebrow">ANALYSIS RESULT</p><h2 id="result-status"></h2><p id="result-message"></p><ul id="result-details"></ul>
+<div id="google-advisory" hidden><a href="https://developers.google.com/safe-browsing/v4/advisory" target="_blank" rel="noopener noreferrer">Advisory provided by Google</a><p><a href="https://developers.google.com/search/docs/monitor-debug/security/social-engineering">Learn about phishing</a> · <a href="https://developers.google.com/search/docs/monitor-debug/security/malware">Learn about malware</a></p></div>
+</section>
+</section>
+<section class="features" id="about">
+<article><span>01</span><h3>Threat intelligence</h3><p>Check known threats using Google Safe Browsing.</p></article>
+<article><span>02</span><h3>URL indicators</h3><p>Review basic structural signals without visiting the link.</p></article>
+<article><span>03</span><h3>Informed decisions</h3><p>Understand limitations and avoid trusting a result blindly.</p></article>
+</section>
+</main>
+<footer>LinkVerify · Educational, non-commercial project · Google Safe Browsing</footer>
+</body></html>
