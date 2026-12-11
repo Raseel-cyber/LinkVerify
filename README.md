@@ -23,7 +23,7 @@ The project was developed as a final Git and GitHub course project to demonstrat
 
 - [Live Demo](https://linkverify.onrender.com)
 - [Interactive API Documentation](https://linkverify.onrender.com/docs)
-- [OpenAPI Specification](https://linkverify.onrender.com/openapi.json)
+
 
 LinkVerify integrates the Google Safe Browsing API
 with a Python FastAPI backend to analyze URL
