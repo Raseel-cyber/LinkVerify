@@ -18,6 +18,22 @@
 
 The project was developed as a final Git and GitHub course project to demonstrate practical skills in web development, REST API integration, cybersecurity, troubleshooting, and version control.
 
+
+## Live Demo & API Documentation
+
+- [Live Demo](https://linkverify.onrender.com)
+- [Interactive API Documentation](https://linkverify.onrender.com/docs)
+- [OpenAPI Specification](https://linkverify.onrender.com/openapi.json)
+
+LinkVerify integrates the Google Safe Browsing API
+with a Python FastAPI backend to analyze URL
+reputation and identify potential security threats.
+
+The application is deployed on Render, allowing users
+to access the web interface and test the API directly
+without requiring local installation.
+
+
 ### Project objectives
 
 - Provide a simple interface for checking suspicious public links received through email, SMS, and messaging applications.
