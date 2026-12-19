@@ -10,8 +10,6 @@
  
 </div>
  
-![LinkVerify web interface showing a "Review recommended" result](screenshots/tc02-http-review.png)
- 
 > **Educational project.** LinkVerify is non-commercial and is not a replacement for professional security tools. "No threat found" does **not** mean a URL is safe.
  
 ---
@@ -122,7 +120,6 @@ LinkVerify/
 │   └── script.js
 ├── tests/
 │   └── test_app.py
-├── screenshots/
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -163,17 +160,17 @@ Submit only public, non-sensitive HTTP/HTTPS links. Do not submit password-reset
  
 ### Functional test cases
  
-Each case below was run manually and is backed by a screenshot. Handled rejections return a JSON status with HTTP 200; invalid request schemas may return FastAPI's HTTP 422.
+Each case below was run manually. Handled rejections return a JSON status with HTTP 200; invalid request schemas may return FastAPI's HTTP 422.
  
-| ID | Input / condition | Expected | Result | Evidence |
+| ID | Input / condition | Expected | Result | Tested via |
 |---|---|---|---|---|
-| TC-01 | `https://example.com`, consent true | `clear` | Passed | [Postman](screenshots/postman-valid-url-test.png) |
-| TC-02 | `http://example.com` | `suspicious` (HTTP indicator) | Passed | [UI](screenshots/tc02-http-review.png) |
-| TC-03 | Valid URL, consent false | `unknown`, "Consent required" | Passed | [Swagger](screenshots/tc03-no-consent.png) |
-| TC-04 | `http://127.0.0.1` | Rejected (literal IP) | Passed | [UI](screenshots/tc04-ip-rejected.png) |
-| TC-05 | `ftp://example.com` | Rejected (unsupported scheme) | Passed | [UI](screenshots/tc05-ftp-rejected.png) |
-| TC-06 | `https://example.com/?token=test` | Rejected (query string) | Passed | [UI](screenshots/tc06-query-rejected.png) |
-| TC-07 | `not-a-url` | Rejected (invalid URL) | Passed | [Swagger](screenshots/tc07-invalid-url-api.png) |
+| TC-01 | `https://example.com`, consent true | `clear` | Passed | Postman |
+| TC-02 | `http://example.com` | `suspicious` (HTTP indicator) | Passed | Web interface |
+| TC-03 | Valid URL, consent false | `unknown`, "Consent required" | Passed | Swagger UI (Render) |
+| TC-04 | `http://127.0.0.1` | Rejected (literal IP) | Passed | Web interface |
+| TC-05 | `ftp://example.com` | Rejected (unsupported scheme) | Passed | Web interface |
+| TC-06 | `https://example.com/?token=test` | Rejected (query string) | Passed | Web interface |
+| TC-07 | `not-a-url` | Rejected (invalid URL) | Passed | Swagger UI (Render) |
  
 TC-07 is also rejected earlier by the browser's own `type="url"` validation, so invalid input is caught in two layers: the browser and the server.
  
@@ -194,8 +191,6 @@ TC-07 is also rejected earlier by the browser's own `type="url"` validation, so 
 ```
  
 Observed on December 4, 2026: `200 OK`, about 8.2 s, 340 B. This is a single observation, not a benchmark.
- 
-![Postman test](screenshots/postman-valid-url-test.png)
  
 ## Security & Privacy
  
